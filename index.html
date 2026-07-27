@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>E-wallet Leamor Zunn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: #0b0f1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .app-container {
+            max-width: 440px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        .splash-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            padding: 32px 20px;
+            background: linear-gradient(135deg, #87CEEB, #4A90D9);
+            position: relative;
+        }
+        .splash-card {
+            background: rgba(255,255,255,0.95);
+            padding: 24px 32px;
+            border-radius: 60px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            border: 1.5px solid rgba(255,255,255,0.8);
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+        }
+        .splash-card h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #0f1a2b;
+        }
+        .splash-card h1 i {
+            color: #2b7a4b;
+        }
+        .btn-primary {
+            background: #1d3b5a;
+            border: none;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 200px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(0,20,40,0.2);
+            border: 1px solid #2b4e72;
+            transition: 0.2s;
+            pointer-events: auto;
+            z-index: 999;
+        }
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+        .btn-primary:hover {
+            background: #264a6e;
+        }
+        .dashboard {
+            background: linear-gradient(135deg, #d4e9ff, #a8c8f0);
+            padding: 18px;
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .wallet-header {
+            background: rgba(255,255,255,0.92);
+            border-radius: 28px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .wallet-title-big {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f1a2b;
+        }
+        .wallet-title-big i {
+            color: #1f8b4c;
+            margin-right: 10px;
+        }
+        .wallet-sub {
+            font-size: 0.9rem;
+            color: #2a4a6a;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+        .promo-card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 24px;
+            padding: 16px 18px;
+            text-align: center;
+            border: 1px solid rgba(74,144,217,0.3);
+        }
+        .promo-text {
+            font-weight: 700;
+            color: #1b5e20;
+            font-size: 1.1rem;
+        }
+        .promo-text i {
+            color: #2e7d32;
+            margin-right: 10px;
+        }
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .grid-card {
+            background: rgba(255,255,255,0.92);
+            border-radius: 24px;
+            padding: 16px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            text-decoration: none;
+            color: #162b41;
+            gap: 8px;
+            min-height: 120px;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+        .grid-card:active {
+            transform: scale(0.95);
+        }
+        .grid-card.qris-card {
+            background: white;
+            border: 3px solid #4A90D9;
+            box-shadow: 0 8px 24px rgba(74,144,217,0.35);
+            border-radius: 28px;
+            padding: 20px 12px 16px;
+            cursor: pointer;
+        }
+        .grid-card.qris-card .qr-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: white;
+            padding: 8px;
+            border: 2px solid #4A90D9;
+            box-shadow: 0 4px 12px rgba(74,144,217,0.2);
+            display: block;
+        }
+        .grid-card.qris-card .label {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1a3a5e;
+        }
+        .grid-card.qris-card .label i {
+            color: #4A90D9;
+        }
+        .grid-card.qris-card .sub-label {
+            font-size: 0.75rem;
+            background: rgba(74,144,217,0.12);
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #4A90D9;
+        }
+        .grid-card.qris-card .badge-qris {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #4A90D9;
+            color: white;
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .grid-card.telegram {
+            background: #eef4ff;
+            border-color: #bccfe8;
+        }
+        .grid-card.produk {
+            background: #eaf3f5;
+            border-color: #bdd6d9;
+        }
+        .grid-card .telegram-icon {
+            color: #2a6b9c;
+            font-size: 2.6rem;
+        }
+        .grid-card .produk-icon {
+            color: #2b7a4b;
+            font-size: 2.2rem;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        .help-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.8);
+            background: rgba(0,0,0,0.05);
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        .help-links span {
+            font-weight: 500;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-content h3 {
+            color: #0f1a2b;
+            font-size: 1.2rem;
+        }
+        .modal-content .modal-sub {
+            color: #6b7e94;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .modal-content .qr-big {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 16px;
+            border: 2px solid #e9eff8;
+            padding: 8px;
+            background: white;
+            margin: 8px auto;
+            display: block;
+        }
+        .modal-close {
+            background: #4A90D9;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 14px;
+            width: 100%;
+        }
+        .modal-close:active {
+            transform: scale(0.95);
+        }
+        @media (max-width: 400px) {
+            .splash-card h1 { font-size: 1.3rem; }
+            .wallet-title-big { font-size: 1.6rem; }
+            .grid-card.qris-card .qr-image { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- SPLASH -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-card">
+            <h1><i class="fas fa-shopping-cart"></i> Selamat Datang Di Website Payment Zunn</h1>
+            <div style="margin-top:6px;font-size:0.9rem;color:#1f3d5a;font-weight:500;">
+                <i class="fas fa-wallet" style="color:#1f8b4c;"></i> E-wallet Leamor Zunn
+            </div>
+        </div>
+        <button class="btn-primary" id="goToDashboardBtn">
+            <i class="fas fa-arrow-right"></i> Lanjut ke Dashboard
+        </button>
+        <div style="margin-top:10px;font-size:0.7rem;color:rgba(255,255,255,0.9);background:rgba(0,0,0,0.15);padding:6px 18px;border-radius:40px;">
+            <i class="fas fa-lock"></i> aman & terpercaya
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboardMain">
+        <div class="wallet-header">
+            <div class="wallet-title-big">
+                <i class="fas fa-ticket-alt"></i> E-wallet Leamor Zunn
+            </div>
+            <div class="wallet-sub"><i class="fas fa-user"></i> Leamor Zunn</div>
+        </div>
+
+        <div class="promo-card">
+            <span class="promo-text"><i class="fas fa-check-circle"></i> Qris All Payment 100%</span>
+        </div>
+
+        <div class="action-grid">
+            <!-- QRIS - PAKAI URL CATBOX -->
+            <div class="grid-card qris-card" id="qrisBtn">
+                <span class="badge-qris">⬇ SCAN</span>
+                <img class="qr-image" id="qrImageMain" 
+                     src="https://files.catbox.moe/76gsw0.jpg" 
+                     alt="QR Code">
+                <span class="label"><i class="fas fa-qrcode" style="margin-right:4px;"></i> Qris Payment Zunn</span>
+                <span class="sub-label">scan untuk bayar</span>
+            </div>
+
+            <a class="grid-card telegram" href="https://t.me/alytmm" target="_blank">
+                <i class="fab fa-telegram-plane telegram-icon"></i>
+                <span class="label">🎭 Telegram Owner</span>
+                <span class="sub-label">@alytmm</span>
+            </a>
+
+            <a class="grid-card produk full-width" href="https://t.me/AllProdukZunn" target="_blank" style="flex-direction:row; gap:12px; justify-content:center; min-height:70px; padding:10px 12px;">
+                <i class="fas fa-box-open produk-icon"></i>
+                <span class="label" style="margin:0;">💰 All Produk Leamor Zunn</span>
+                <span class="sub-label" style="margin:0; opacity:0.7;"><i class="fas fa-external-link-alt"></i></span>
+            </a>
+        </div>
+
+        <div class="help-links">
+            <span><i class="fas fa-headset"></i> Bantuan</span>
+            <span><i class="fas fa-envelope"></i> Kontak</span>
+            <span><i class="fas fa-shield-alt"></i> Privasi</span>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL QR -->
+<div class="modal" id="qrModal">
+    <div class="modal-content">
+        <h3><i class="fas fa-qrcode" style="color:#4A90D9;"></i> Qris Payment Zunn</h3>
+        <p class="modal-sub">Scan QR Code untuk melakukan pembayaran</p>
+        <img class="qr-big" id="modalQrImage" 
+             src="https://files.catbox.moe/76gsw0.jpg" 
+             alt="QR Code">
+        <button class="modal-close" id="modalCloseBtn"><i class="fas fa-times"></i> Tutup</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        var goBtn = document.getElementById('goToDashboardBtn');
+        var splash = document.getElementById('splashScreen');
+        var dashboard = document.getElementById('dashboardMain');
+
+        goBtn.onclick = function(e) {
+            e.preventDefault();
+            splash.style.display = 'none';
+            dashboard.style.display = 'flex';
+            return false;
+        };
+
+        var qrisBtn = document.getElementById('qrisBtn');
+        var modal = document.getElementById('qrModal');
+        var modalClose = document.getElementById('modalCloseBtn');
+
+        qrisBtn.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            modal.classList.add('show');
+            return false;
+        };
+
+        modalClose.onclick = function() {
+            modal.classList.remove('show');
+        };
+
+        modal.onclick = function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        };
+    })();
+</script>
+
+</body>
+</html>
